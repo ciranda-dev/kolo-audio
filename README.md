@@ -134,7 +134,7 @@ Licensed under either of the [Apache License, Version 2.0](LICENSE) or the [MIT 
 | libopus (Xiph.Org) | 1.6.1 | BSD-3-Clause | [LICENSE-libopus](third_party/licenses/LICENSE-libopus) | `opus` |
 | miniaudio resampler (David Reid) | 0.11.26 | public domain or MIT-0, your choice | [LICENSE-miniaudio](third_party/licenses/LICENSE-miniaudio) | `Resampler` |
 | wasi-libc: musl, dlmalloc, cloudlibc | commit 2e6fb9d8ee0c, wasi-sdk 34 | MIT, CC0, BSD-2-Clause, Apache-2.0 with LLVM exception | [LICENSE-wasi-libc](third_party/licenses/LICENSE-wasi-libc) | `opus` and `Resampler` |
-| wasm2go runtime code (Nuno Cruces) | v0.4.22 | MIT | [LICENSE-wasm2go](third_party/licenses/LICENSE-wasm2go) | `opus` and `Resampler` |
+| wasm2go runtime code (Nuno Cruces) | v0.4.24 | MIT | [LICENSE-wasm2go](third_party/licenses/LICENSE-wasm2go) | `opus` and `Resampler` |
 
 The notice for wasi-libc lists the objects that are linked into the two modules, read from the linker maps. The LLVM compiler-rt builtins are not linked into either module.
 

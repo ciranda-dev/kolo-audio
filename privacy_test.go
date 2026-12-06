@@ -99,10 +99,14 @@ func TestNoPersonalData(t *testing.T) {
 			return err
 		}
 		name := d.Name()
-		if d.IsDir() {
-			if name == ".git" || path == filepath.Join(".claude", "local") {
+		// In a git worktree, .git is a file holding the checkout's local path.
+		if name == ".git" || path == filepath.Join(".claude", "local") {
+			if d.IsDir() {
 				return filepath.SkipDir
 			}
+			return nil
+		}
+		if d.IsDir() {
 			return nil
 		}
 		// Third-party licence texts name their authors; local files are not committed.
