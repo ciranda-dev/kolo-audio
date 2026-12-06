@@ -11,7 +11,7 @@ Maintainer tooling. Consumers never run it: the generated Go is committed.
 | `regen.sh` | Runs wasm2go on every committed wasm and writes the Go packages. `regen.sh [rootdir [target...]]`. |
 | `verify.sh` | Checks hashes, regenerated Go, notices. `--rebuild` also rebuilds every wasm in Docker. |
 | `validate/` | Scripts that build every platform's test binaries and run them on macOS, Linux and Windows. See `validate/README.md`. |
-| `tools/go.mod` | Pins wasm2go v0.4.22 with a `tool` directive. |
+| `tools/go.mod` | Pins wasm2go with a `tool` directive. |
 
 A second pipeline (a directory with `build.sh` and `SHA256SUMS`, plus one `gen` line in `regen.sh`)
 is picked up by `verify.sh` and selectable by name in `regen.sh` without other changes.
@@ -30,7 +30,7 @@ its one dependency (`golang.org/x/tools`) come from the module cache or the netw
 - Warm cache: works with `GOPROXY=off`.
 - Cold cache and `GOPROXY=off`: fails with `module lookup disabled by GOPROXY=off`. Run once with the
   network (or `go mod download` in `build/tools`) to fill the cache.
-- `go run github.com/ncruces/wasm2go@v0.4.22` is not used: it fails with `GOPROXY=off` even on a warm
+- `go run github.com/ncruces/wasm2go@<version>` is not used: it fails with `GOPROXY=off` even on a warm
   cache (`loading deprecation ... module lookup disabled`), and `GOFLAGS=-mod=mod` does not change that.
 
 Each output is written next to its destination and renamed into place, so a reader never sees a
